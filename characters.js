@@ -12,7 +12,7 @@ var CHARACTERS = [
       { path: "vide/Vide active game play sheet.pdf", label: "Character sheet" },
       { path: "vide/vide-portrait.png",      label: "Portrait" },
       { path: "vide/vide-token.png", label: "VTT token" },
-      { path: "vide/vide.json", label: "Foundry Json" }
+      { path: "vide/Vide.json", label: "Foundry Json" }
     ]
   },                                   
 
