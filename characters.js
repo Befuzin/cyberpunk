@@ -4,7 +4,7 @@ var CHARACTERS = [
     role: "Solo",
     bio: "A house. A tree. Rain against the window.",
     accent: "yellow",
-    portrait: "vide/portrait.png",
+    portrait: "vide/vide-portrait.png",
     video: "vide/loop.webm",
     alt: "Vide",
     files: [
@@ -12,7 +12,7 @@ var CHARACTERS = [
       { path: "vide/vide-sheet.pdf", label: "Character sheet" },
       { path: "vide/vide-portrait.png",      label: "Portrait" },
       { path: "vide/vide-token.png", label: "VTT token" },
-      { path: "vide/vide.json", label: "Foundry Json" }
+      { path: "vide/Vide.json", label: "Foundry Json" }
     ]
   },                                   
 
