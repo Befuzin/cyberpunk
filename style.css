@@ -31,13 +31,16 @@ h1 { margin: 0 0 1.4rem; font: 700 clamp(3rem, 10vw, 7rem)/.85 var(--display); t
 .grid { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
 .card { --ac: var(--y); position: relative; background: #0a0a0a; clip-path: var(--cut); display: flex; flex-direction: column; }
 .card::before { content: ""; position: absolute; top: 0; left: 0; right: 1.4rem; height: 3px; background: var(--ac); z-index: 3; }
-.shot { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; background: #000; cursor: pointer; }
+.shot { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 0; border: 0; background: #000; cursor: pointer; isolation: isolate; }
 .shot.static { cursor: default; }
-.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(.9) brightness(.8); transition: filter .25s; }
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.15) brightness(1.15); transition: filter .25s; }
 .card:hover .shot img, .card:hover .shot video, .shot:focus-visible img, .shot:focus-visible video { filter: none; }
 .card:hover .shot img, .card:hover .shot video { animation: shake .55s linear 1; }
 .shot video { opacity: 0; transition: opacity .35s, filter .25s; }
 .shot.playing video { opacity: 1; }
+/* Accent tint: a color layer over the grayscale portrait/footage that fades out on hover or focus. */
+.shot::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--ac); mix-blend-mode: multiply; opacity: .9; pointer-events: none; transition: opacity .25s; }
+.card:hover .shot::after, .shot:focus-visible::after { opacity: 0; }
 .shot:focus-visible { outline: 3px solid var(--cy); outline-offset: -3px; }
 
 .body { padding: 1.2rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
@@ -99,5 +102,5 @@ footer { background: var(--y); color: #000; margin-top: calc(var(--r) * -1);
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card:hover .shot img, .card:hover .shot video, .card:hover h3 { animation: none; }
-  .shot img, .shot video, .files a { transition: none; }
+  .shot img, .shot video, .shot::after, .files a { transition: none; }
 }
