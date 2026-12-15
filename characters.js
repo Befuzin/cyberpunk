@@ -9,7 +9,7 @@ var CHARACTERS = [
     alt: "Vide",
     files: [
       { path: "vide/vide-pack.rar",  label: "Full pack" },
-      { path: "vide/vide-sheet.pdf", label: "Character sheet" },
+      { path: "https://drive.proton.me/urls/FNZBGYBGX8#6WdXsGQtI9wM", label: "Character sheet" },
       { path: "vide/vide-portrait.png",      label: "Portrait" },
       { path: "vide/vide-token.png", label: "VTT token" },
       { path: "vide/Vide.json", label: "Foundry Json" }
