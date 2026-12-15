@@ -16,7 +16,7 @@ var CHARACTERS = [
     files: [
       { path: "vide/vide-pack.zip",  label: "Full pack" },
       { path: "vide/vide-sheet.pdf", label: "Character sheet" },
-      { path: "vide/portrait.png",   label: "Portrait" },
+      { path: "vide/vide-portrait.png",   label: "Portrait" },
       { path: "vide/vide-token.png", label: "VTT token" },
       { path: "vide/vide.json", label: "Foundry Json" }
     ]
