@@ -61,8 +61,15 @@ CHARACTERS.forEach(function (c, i) {
 
   var files = el("ul", { class: "files" });
   (c.files || []).forEach(function (f) {
-    var ext = f.path.split(".").pop(), lbl = el("span", { class: "lbl", text: f.label });
-    var a = el("a", { href: f.path, download: "", title: f.path.split("/").pop(), "data-aria": f.label + ", " + ext }, [lbl, el("span", { class: "ext", text: ext })]);
+    /* Links to other sites (https://...) open in a new tab and show a LINK tag, or the "type" you set
+       (for example type: "PDF"). Files in this repo download directly and show their own file type. */
+    var external = /^https?:\/\//i.test(f.path);
+    var ext = f.type || (external ? "link" : f.path.split(".").pop());
+    var lbl = el("span", { class: "lbl", text: f.label });
+    var attrs = { href: f.path, title: external ? f.label : f.path.split("/").pop(),
+                  "data-aria": f.label + ", " + ext + (external ? ", opens in a new tab" : "") };
+    if (external) { attrs.target = "_blank"; attrs.rel = "noopener noreferrer"; } else { attrs.download = ""; }
+    var a = el("a", attrs, [lbl, el("span", { class: "ext", text: ext })]);
     wire(a, lbl);
     files.appendChild(el("li", {}, [a]));
   });
