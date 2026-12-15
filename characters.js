@@ -11,7 +11,7 @@ var CHARACTERS = [
     accent: "yellow",
     portrait: "vide/portrait.png",
     video: "vide/loop.webm",
-    alt: "A face half in shadow, lit by scanlines, on scratched black film",
+    alt: "Vide",
 
     files: [
       { path: "vide/vide-pack.zip",  label: "Full pack" },
