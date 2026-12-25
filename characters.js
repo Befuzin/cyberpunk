@@ -12,7 +12,7 @@ var CHARACTERS = [
       { path: "https://drive.proton.me/urls/FNZBGYBGX8#6WdXsGQtI9wM", label: "Character sheet" },
       { path: "vide/vide-portrait.png",      label: "Portrait" },
       { path: "vide/vide-token.png", label: "VTT token" },
-      { path: "vide/Vide.json", label: "Foundry Json" }
+      { path: "vide/VideV13.json", label: "Foundry V13" }
     ]
   },                                   
 
